@@ -83,11 +83,11 @@
             <span>MDP · ε-greedy</span>
           </div>
           <svg viewBox="0 0 360 66" fill="none">
-            <line x1="0" y1="12" x2="360" y2="12" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.7"/>
-            <path d="M8 58 C 48 44, 92 28, 152 22 C 212 16, 280 14, 352 13" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M8 58 Q 34 49 58 46 T 110 34 T 165 25 T 230 19 T 295 16 T 352 14" stroke="var(--accent)" stroke-width="1.2" opacity="0.38"/>
-            <circle cx="352" cy="13" r="4" fill="var(--accent)"/>
-            <text x="278" y="8" fill="var(--text-muted)" font-size="8.5" font-family="monospace">óptimo Bellman</text>
+            <line x1="0" y1="18" x2="360" y2="18" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.7"/>
+            <path d="M8 58 C 48 45, 92 31, 152 26 C 212 21, 280 19.5, 352 19" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M8 58 Q 34 50 58 47 T 110 36 T 165 29 T 230 24 T 295 21 T 352 20" stroke="var(--accent)" stroke-width="1.2" opacity="0.38"/>
+            <circle cx="352" cy="19" r="4" fill="var(--accent)"/>
+            <text x="352" y="10" text-anchor="end" fill="var(--text-muted)" font-size="8.5" font-family="monospace">óptimo Bellman</text>
           </svg>
         </div>`;
     }
