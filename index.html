@@ -5,21 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nicolás Oicata Corredor — Científico de Datos | Analista de Datos &amp; BI</title>
   <meta name="description" content="Portafolio profesional de Nicolás Oicata Corredor: Ciencia de Datos, Business Intelligence, pipelines ETL, Machine Learning aplicado e Inferencia Causal." />
+
+  <!-- Open Graph / LinkedIn Preview -->
   <meta property="og:title" content="Nicolás Oicata Corredor — Data Science &amp; Business Intelligence" />
   <meta property="og:description" content="Casos de estudio interactivos: Tesis en Inferencia Causal &amp; Deep Learning, Pipeline BI Multiárea en vivo, Reinforcement Learning P2P y Automatización CRM con SQLite." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nicoicata.github.io/" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:image" content="https://nicoicata.github.io/assets/og-preview.png" />
+  <meta property="og:image:secure_url" content="https://nicoicata.github.io/assets/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nicolás Oicata Corredor — Portafolio de Ciencia de Datos y Business Intelligence" />
 
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nicolás Oicata Corredor — Data Science &amp; Business Intelligence" />
+  <meta name="twitter:description" content="Casos de estudio interactivos: Tesis en Inferencia Causal &amp; Deep Learning, Pipeline BI Multiárea, Reinforcement Learning P2P y CRM con SQLite." />
+  <meta name="twitter:image" content="https://nicoicata.github.io/assets/og-preview.png" />
+
+  <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2360a5fa' font-family='Arial,sans-serif' font-weight='700' font-size='26'%3ENO%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles/main.css" />
 </head>
 <body>
+  <!-- Barra de progreso de lectura -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- BARRA DE NAVEGACIÓN FIJA -->
   <header class="site-header">
@@ -68,28 +84,35 @@
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Nicolás Oicata · Bogotá D.C. · Disponible (Híbrido / Remoto / Presencial)</span>
+    <!-- HERO CON FONDO INTERACTIVO DE NODOS -->
+    <section class="hero" id="hero-section">
+      <canvas id="hero-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-top-meta">
+          <span class="hero-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Disponible · Híbrido / Remoto / Presencial</span>
+          </span>
+          <span class="hero-loc">Bogotá D.C., Colombia · U. Externado</span>
         </div>
 
         <h1 class="hero-title">
-          Convierto datos complejos en decisiones claras y pipelines que ahorran tiempo.
+          Transformo datos complejos en <em>decisiones claras</em> y sistemas que escalan.
         </h1>
 
         <p class="hero-subtitle">
-          Egresado de <strong>Ciencia de Datos</strong> en la Universidad Externado de Colombia (pensum culminado y tesis aprobada). Enfocado en <strong>Analítica de Datos</strong>, <strong>Business Intelligence</strong>, automatización <strong>ETL</strong>, <strong>Machine Learning aplicado</strong> e <strong>Inferencia Causal</strong>.
+          Egresado de <strong>Ciencia de Datos</strong> (pensum culminado y tesis aprobada). Construyo soluciones de <strong>Business Intelligence</strong>, automatización <strong>ETL</strong>, <strong>Machine Learning aplicado</strong> e <strong>Inferencia Causal</strong> con impacto cuantificable.
         </p>
 
         <div class="hero-ctas">
           <a href="#proyectos" class="btn btn-primary">
-            Ver proyectos
+            Explorar casos de estudio
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a href="https://nicoicata.github.io/bi-multiarea-etl-dashboard/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            <span class="pulse-dot" aria-hidden="true"></span>
             Dashboard BI en vivo
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
@@ -98,17 +121,18 @@
           </a>
         </div>
 
-        <div id="kpi-grid" class="kpi-grid" aria-label="Indicadores de impacto"></div>
+        <!-- Tira editorial de métricas (sin cajas genéricas) -->
+        <div id="kpi-grid" class="metrics-strip" aria-label="Indicadores de impacto"></div>
       </div>
     </section>
 
     <!-- SOBRE MÍ & STACK -->
-    <section id="sobre-mi" class="section">
+    <section id="sobre-mi" class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">Perfil</div>
-            <h2 class="section-title">Sobre mí</h2>
+            <div class="section-eyebrow">01 · Perfil</div>
+            <h2 class="section-title">Sobre <em>mí</em></h2>
           </div>
         </div>
 
@@ -152,14 +176,14 @@
     </section>
 
     <!-- PROYECTOS DESTACADOS -->
-    <section id="proyectos" class="section">
+    <section id="proyectos" class="section reveal">
       <div class="container">
         <div class="section-header row">
           <div>
-            <div class="section-eyebrow">Casos de estudio</div>
+            <div class="section-eyebrow">02 · Casos de estudio</div>
             <h2 class="section-title">Proyectos <span class="section-count">04</span></h2>
             <p class="section-subtitle">
-              Cuatro proyectos seleccionados y auditados. Haz clic en cualquier caso para explorar el problema, la arquitectura y sus resultados visuales.
+              Cuatro proyectos seleccionados y auditados. Cada tarjeta incluye una vista previa visual y un panel detallado con arquitectura y gráficas interactivas.
             </p>
           </div>
           <div id="filter-bar" class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría"></div>
@@ -169,29 +193,29 @@
       </div>
     </section>
 
-    <!-- EXPERIENCIA -->
-    <section id="experiencia" class="section">
+    <!-- EXPERIENCIA (TIMELINE EDITORIAL) -->
+    <section id="experiencia" class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">Trayectoria</div>
+            <div class="section-eyebrow">03 · Trayectoria</div>
             <h2 class="section-title">Experiencia <span class="section-count">02</span></h2>
             <p class="section-subtitle">
               Experiencia práctica enfocada 100% en analítica de datos, automatización ETL, Business Intelligence y calidad del dato.
             </p>
           </div>
         </div>
-        <div id="exp-list" class="exp-list"></div>
+        <div id="exp-list" class="exp-timeline"></div>
       </div>
     </section>
 
     <!-- EDUCACIÓN & IDIOMAS -->
-    <section id="educacion" class="section">
+    <section id="educacion" class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">Formación</div>
-            <h2 class="section-title">Educación &amp; Investigación</h2>
+            <div class="section-eyebrow">04 · Formación</div>
+            <h2 class="section-title">Educación &amp; <em>Investigación</em></h2>
           </div>
         </div>
         <div class="edu-grid">
@@ -201,12 +225,13 @@
       </div>
     </section>
 
-    <!-- CONTACTO -->
-    <section id="contacto" class="section" style="border-bottom: none;">
-      <div class="container">
+    <!-- CONTACTO CON FONDO SUTIL -->
+    <section id="contacto" class="section contact-section reveal">
+      <canvas id="contact-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+      <div class="container contact-content">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">Conversemos</div>
+            <div class="section-eyebrow">05 · Conversemos</div>
             <h2 class="section-title">Contacto</h2>
             <p class="section-subtitle">
               Abierto a oportunidades como Analista de Datos Junior, Científico de Datos Junior o Especialista BI en Bogotá, híbrido o remoto.
@@ -255,7 +280,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <div class="footer-wordmark">Nicolás Oicata</div>
+        <div class="footer-wordmark">Nicolás <em>Oicata</em></div>
         <div class="footer-tagline">Científico de Datos &amp; BI Analyst · Bogotá D.C., Colombia</div>
       </div>
       <div class="footer-links">

@@ -1,4 +1,4 @@
-/* Lógica de presentación y estado interactivo del portafolio */
+/* Portafolio editorial — interacción, canvas de nodos, mini-visuales y drawer */
 (function () {
   "use strict";
 
@@ -18,13 +18,108 @@
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
   };
 
+  /* Mini-visuales SVG propios (cero dependencias externas) */
+  function buildProjectVisual(id) {
+    if (id === "tesis-causal-dl") {
+      return `
+        <div class="project-visual" aria-hidden="true">
+          <div class="visual-label-row">
+            <span>Efecto causal · WLS Bloque B</span>
+            <span>N = 19.741</span>
+          </div>
+          <svg viewBox="0 0 360 66" fill="none">
+            <rect x="0" y="4" width="248" height="7" rx="3.5" fill="var(--accent)" opacity="0.95"/>
+            <rect x="0" y="16" width="174" height="7" rx="3.5" fill="var(--accent)" opacity="0.78"/>
+            <rect x="0" y="28" width="122" height="7" rx="3.5" fill="var(--accent)" opacity="0.62"/>
+            <rect x="0" y="40" width="98" height="7" rx="3.5" fill="var(--accent)" opacity="0.46"/>
+            <rect x="0" y="52" width="42" height="7" rx="3.5" fill="var(--accent)" opacity="0.3"/>
+            <g stroke="var(--accent)" stroke-width="1.2" opacity="0.5">
+              <line x1="286" y1="14" x2="332" y2="10"/>
+              <line x1="286" y1="14" x2="306" y2="38"/>
+              <line x1="332" y1="10" x2="346" y2="36"/>
+              <line x1="306" y1="38" x2="346" y2="36"/>
+              <line x1="306" y1="38" x2="328" y2="58"/>
+              <line x1="346" y1="36" x2="328" y2="58"/>
+            </g>
+            <circle cx="286" cy="14" r="3.5" fill="var(--accent)"/>
+            <circle cx="332" cy="10" r="3.5" fill="var(--accent)" opacity="0.8"/>
+            <circle cx="306" cy="38" r="5" fill="var(--accent)"/>
+            <circle cx="346" cy="36" r="3" fill="var(--accent)" opacity="0.7"/>
+            <circle cx="328" cy="58" r="3.5" fill="var(--accent)" opacity="0.85"/>
+          </svg>
+        </div>`;
+    }
+    if (id === "bi-multiarea-etl") {
+      return `
+        <div class="project-visual" aria-hidden="true">
+          <div class="visual-label-row">
+            <span>Tendencia mensual · Demo sintética</span>
+            <span class="visual-live-pill"><span class="pulse-dot"></span>En vivo</span>
+          </div>
+          <svg viewBox="0 0 360 66" fill="none">
+            <defs>
+              <linearGradient id="biAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="58" x2="360" y2="58" stroke="var(--border-strong)" stroke-width="1"/>
+            <line x1="0" y1="32" x2="360" y2="32" stroke="var(--border)" stroke-dasharray="3 4"/>
+            <path d="M12 46 L94 38 L176 26 L258 33 L344 10 L344 58 L12 58 Z" fill="url(#biAreaGrad)"/>
+            <polyline points="12,46 94,38 176,26 258,33 344,10" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="46" r="3.5" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="94" cy="38" r="3.5" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="176" cy="26" r="3.5" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="258" cy="33" r="3.5" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="344" cy="10" r="4.5" fill="var(--accent)"/>
+          </svg>
+        </div>`;
+    }
+    if (id === "rl-p2p-arbitrage") {
+      return `
+        <div class="project-visual" aria-hidden="true">
+          <div class="visual-label-row">
+            <span>Q-Learning vs. óptimo Bellman</span>
+            <span>MDP · ε-greedy</span>
+          </div>
+          <svg viewBox="0 0 360 66" fill="none">
+            <line x1="0" y1="12" x2="360" y2="12" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.7"/>
+            <path d="M8 58 C 48 44, 92 28, 152 22 C 212 16, 280 14, 352 13" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M8 58 Q 34 49 58 46 T 110 34 T 165 25 T 230 19 T 295 16 T 352 14" stroke="var(--accent)" stroke-width="1.2" opacity="0.38"/>
+            <circle cx="352" cy="13" r="4" fill="var(--accent)"/>
+            <text x="278" y="8" fill="var(--text-muted)" font-size="8.5" font-family="monospace">óptimo Bellman</text>
+          </svg>
+        </div>`;
+    }
+    return `
+      <div class="project-visual" aria-hidden="true">
+        <div class="visual-label-row">
+          <span>Flujo fail-closed · SQLite</span>
+          <span>SHA1 · E.164</span>
+        </div>
+        <svg viewBox="0 0 360 66" fill="none">
+          <g stroke="var(--accent)" stroke-width="1.5" opacity="0.65">
+            <line x1="68" y1="33" x2="96" y2="33"/>
+            <line x1="164" y1="33" x2="192" y2="33"/>
+            <line x1="260" y1="33" x2="288" y2="33"/>
+          </g>
+          <rect x="4" y="16" width="64" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <rect x="96" y="16" width="68" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+          <rect x="192" y="16" width="68" height="34" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <rect x="288" y="16" width="68" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+          <text x="36" y="36" text-anchor="middle" fill="var(--text)" font-size="9" font-family="monospace" font-weight="600">Excel</text>
+          <text x="130" y="36" text-anchor="middle" fill="var(--accent)" font-size="9" font-family="monospace" font-weight="700">E.164</text>
+          <text x="226" y="36" text-anchor="middle" fill="var(--text)" font-size="9" font-family="monospace" font-weight="600">SQLite</text>
+          <text x="322" y="36" text-anchor="middle" fill="var(--accent)" font-size="9" font-family="monospace" font-weight="700">Dry-run</text>
+        </svg>
+      </div>`;
+  }
+
   let activeCategory = "all";
   let activeChart = null;
   let toastTimer = null;
 
-  function el(id) {
-    return document.getElementById(id);
-  }
+  function el(id) { return document.getElementById(id); }
 
   function escapeHtml(str) {
     return String(str)
@@ -35,11 +130,132 @@
       .replace(/'/g, "&#039;");
   }
 
+  /* ---------------------- Canvas interactivo de nodos ---------------------- */
+  const canvasControllers = [];
+
+  function initAmbientCanvas(canvasId, nodeCount) {
+    const canvas = el(canvasId);
+    if (!canvas) return;
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let nodes = [];
+    const mouse = { x: -9999, y: -9999 };
+    let rafId = null;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (nodes.length === 0) {
+        for (let i = 0; i < nodeCount; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.36,
+            vy: (Math.random() - 0.5) * 0.36,
+            r: 1.4 + Math.random() * 1.9
+          });
+        }
+      }
+    }
+
+    function draw() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const nodeRgb = isDark ? "96, 165, 250" : "37, 99, 235";
+      const lineAlphaMax = isDark ? 0.22 : 0.14;
+      const nodeAlpha = isDark ? 0.48 : 0.32;
+      const linkDist = 135;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!prefersReduced) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+        }
+
+        // Leve atracción/conexión con el cursor
+        const mdx = mouse.x - n.x;
+        const mdy = mouse.y - n.y;
+        const md = Math.hypot(mdx, mdy);
+        if (md < 165) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(${nodeRgb}, ${(1 - md / 165) * 0.28})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const d = Math.hypot(dx, dy);
+          if (d < linkDist) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(${nodeRgb}, ${(1 - d / linkDist) * lineAlphaMax})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${nodeRgb}, ${nodeAlpha})`;
+        ctx.fill();
+      }
+
+      if (!prefersReduced && !document.hidden) {
+        rafId = requestAnimationFrame(draw);
+      }
+    }
+
+    const parent = canvas.parentElement;
+    parent.addEventListener("mousemove", (e) => {
+      const rect = parent.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    parent.addEventListener("mouseleave", () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    window.addEventListener("resize", () => {
+      resize();
+      if (prefersReduced) draw();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !prefersReduced && !rafId) {
+        rafId = requestAnimationFrame(draw);
+      }
+    });
+
+    resize();
+    draw();
+    canvasControllers.push({ redraw: draw });
+  }
+
   /* ---------------------- Tema claro / oscuro ---------------------- */
   function getTheme() {
     const saved = localStorage.getItem("portfolio_theme");
-    if (saved === "light" || saved === "dark") return saved;
-    return "light";
+    return saved === "dark" ? "dark" : "light";
   }
 
   function applyTheme(theme) {
@@ -57,14 +273,14 @@
     }
   }
 
-  /* ---------------------- Renderizado inicial ---------------------- */
+  /* ---------------------- Renderizado ---------------------- */
   function renderKpis() {
     const wrap = el("kpi-grid");
     if (!wrap) return;
     wrap.innerHTML = DATA.kpis
       .map(
         (k) => `
-      <div class="kpi-card">
+      <div class="kpi-item">
         <div class="kpi-value">${escapeHtml(k.value)}</div>
         <div class="kpi-label">${escapeHtml(k.label)}</div>
         <div class="kpi-detail">${escapeHtml(k.detail)}</div>
@@ -125,6 +341,7 @@
       .map(
         (p) => `
       <article class="project-card">
+        ${buildProjectVisual(p.id)}
         <div class="project-card-top">
           <div class="project-badges">
             <span class="cat-tag">${escapeHtml(p.catLabel)}</span>
@@ -160,6 +377,15 @@
       </article>`
       )
       .join("");
+
+    // Spotlight interactivo en hover para tarjetas de proyecto
+    wrap.querySelectorAll(".project-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
 
     wrap.querySelectorAll("[data-open-project]").forEach((btn) => {
       btn.addEventListener("click", () => openDrawer(btn.dataset.openProject));
@@ -201,7 +427,7 @@
     const eduWrap = el("edu-card");
     if (eduWrap) {
       eduWrap.innerHTML = `
-        <div class="exp-top" style="margin-bottom: 8px;">
+        <div class="exp-top" style="margin-bottom: 10px;">
           <div>
             <h3 class="exp-company">${escapeHtml(edu.institution)}</h3>
             <div class="exp-role">${escapeHtml(edu.degree)}</div>
@@ -218,7 +444,7 @@
     if (langWrap) {
       langWrap.innerHTML = `
         <h3 class="exp-company" style="margin-bottom: 4px;">Idiomas</h3>
-        <p class="skill-card-sub" style="margin-bottom: 0;">Competencia comunicativa certificada / declarada</p>
+        <p class="skill-card-sub" style="margin-bottom: 0;">Competencia comunicativa</p>
         <div class="lang-list">
           ${edu.languages
             .map(
@@ -237,44 +463,31 @@
   function renderDrawerChart(chartCfg) {
     const canvas = el("drawer-chart-canvas");
     if (!canvas || typeof window.Chart === "undefined") return;
-
-    if (activeChart) {
-      activeChart.destroy();
-      activeChart = null;
-    }
+    if (activeChart) { activeChart.destroy(); activeChart = null; }
 
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const textColor = isDark ? "#cbd5e1" : "#334155";
     const gridColor = isDark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.08)";
     const accent = isDark ? "#60a5fa" : "#2563eb";
     const negColor = "#dc2626";
-
     const isBar = chartCfg.type === "bar";
 
     activeChart = new window.Chart(canvas.getContext("2d"), {
       type: chartCfg.type,
       data: {
         labels: chartCfg.labels,
-        datasets: [
-          {
-            label: chartCfg.title,
-            data: chartCfg.values,
-            backgroundColor: isBar
-              ? chartCfg.values.map((v) => (v < 0 ? negColor : accent))
-              : isDark
-              ? "rgba(96,165,250,0.18)"
-              : "rgba(37,99,235,0.14)",
-            borderColor: isBar
-              ? chartCfg.values.map((v) => (v < 0 ? negColor : accent))
-              : accent,
-            borderWidth: 2,
-            borderRadius: isBar ? 5 : 0,
-            tension: 0.3,
-            fill: !isBar,
-            pointRadius: isBar ? 0 : 4,
-            pointBackgroundColor: accent
-          }
-        ]
+        datasets: [{
+          label: chartCfg.title,
+          data: chartCfg.values,
+          backgroundColor: isBar ? chartCfg.values.map((v) => (v < 0 ? negColor : accent)) : (isDark ? "rgba(96,165,250,0.18)" : "rgba(37,99,235,0.14)"),
+          borderColor: isBar ? chartCfg.values.map((v) => (v < 0 ? negColor : accent)) : accent,
+          borderWidth: 2,
+          borderRadius: isBar ? 5 : 0,
+          tension: 0.3,
+          fill: !isBar,
+          pointRadius: isBar ? 0 : 4,
+          pointBackgroundColor: accent
+        }]
       },
       options: {
         responsive: true,
@@ -284,23 +497,13 @@
           legend: { display: false },
           tooltip: {
             callbacks: {
-              label: (ctx) => {
-                const v = isBar ? ctx.parsed.x : ctx.parsed.y;
-                return `${v}${chartCfg.unit || ""}`;
-              }
+              label: (ctx) => `${isBar ? ctx.parsed.x : ctx.parsed.y}${chartCfg.unit || ""}`
             }
           }
         },
         scales: {
-          x: {
-            ticks: { color: textColor, font: { size: 11 } },
-            grid: { color: gridColor }
-          },
-          y: {
-            ticks: { color: textColor, font: { size: 11 } },
-            grid: { color: isBar ? "transparent" : gridColor },
-            beginAtZero: !isBar
-          }
+          x: { ticks: { color: textColor, font: { size: 11 } }, grid: { color: gridColor } },
+          y: { ticks: { color: textColor, font: { size: 11 } }, grid: { color: isBar ? "transparent" : gridColor }, beginAtZero: !isBar }
         }
       }
     });
@@ -309,7 +512,6 @@
   function openDrawer(projectId) {
     const p = DATA.projects.find((item) => item.id === projectId);
     if (!p) return;
-
     const panel = el("drawer-panel");
     const backdrop = el("drawer-backdrop");
     panel.dataset.projectId = p.id;
@@ -326,12 +528,10 @@
     if (p.chart) {
       visualBlock = `
         <div class="drawer-section">
-          <h4>Resultados & Visualización</h4>
+          <h4>Resultados &amp; Visualización</h4>
           <div class="chart-box">
             <div class="chart-title">${escapeHtml(p.chart.title)}</div>
-            <div class="chart-canvas-wrap">
-              <canvas id="drawer-chart-canvas"></canvas>
-            </div>
+            <div class="chart-canvas-wrap"><canvas id="drawer-chart-canvas"></canvas></div>
             <p class="chart-caption">${escapeHtml(p.chart.caption)}</p>
           </div>
         </div>`;
@@ -340,57 +540,32 @@
         <div class="drawer-section">
           <h4>Arquitectura del Pipeline</h4>
           <div class="pipeline-steps">
-            ${p.pipeline
-              .map(
-                (st) => `
+            ${p.pipeline.map((st) => `
               <div class="pipeline-step">
                 <div class="pipeline-step-num">Paso ${escapeHtml(st.step)}</div>
                 <div class="pipeline-step-title">${escapeHtml(st.title)}</div>
                 <div class="pipeline-step-desc">${escapeHtml(st.desc)}</div>
-              </div>`
-              )
-              .join("")}
+              </div>`).join("")}
           </div>
         </div>`;
     }
 
     el("drawer-body").innerHTML = `
       <div class="drawer-ctas">
-        ${
-          p.demoUrl
-            ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir dashboard en vivo ${ICONS.external}</a>`
-            : ""
-        }
+        ${p.demoUrl ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir dashboard en vivo ${ICONS.external}</a>` : ""}
         <a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${p.demoUrl ? "btn-secondary" : "btn-primary"}">${ICONS.github} Ver repositorio en GitHub</a>
       </div>
       ${visualBlock}
-      <div class="drawer-section">
-        <h4>Problema de negocio</h4>
-        <p>${escapeHtml(p.problem)}</p>
-      </div>
-      <div class="drawer-section">
-        <h4>Arquitectura y enfoque técnico</h4>
-        <p>${escapeHtml(p.architecture)}</p>
-      </div>
-      <div class="drawer-section">
-        <h4>Resultados e impacto</h4>
-        <p>${escapeHtml(p.results)}</p>
-      </div>
-      <div class="drawer-section">
-        <h4>Stack utilizado</h4>
-        <div class="pill-list">
-          ${p.stack.map((t) => `<span class="pill">${escapeHtml(t)}</span>`).join("")}
-        </div>
-      </div>`;
+      <div class="drawer-section"><h4>Problema de negocio</h4><p>${escapeHtml(p.problem)}</p></div>
+      <div class="drawer-section"><h4>Arquitectura y enfoque técnico</h4><p>${escapeHtml(p.architecture)}</p></div>
+      <div class="drawer-section"><h4>Resultados e impacto</h4><p>${escapeHtml(p.results)}</p></div>
+      <div class="drawer-section"><h4>Stack utilizado</h4><div class="pill-list">${p.stack.map((t) => `<span class="pill">${escapeHtml(t)}</span>`).join("")}</div></div>`;
 
     panel.classList.add("open");
     backdrop.classList.add("open");
     panel.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-
-    if (p.chart) {
-      setTimeout(() => renderDrawerChart(p.chart), 40);
-    }
+    if (p.chart) setTimeout(() => renderDrawerChart(p.chart), 40);
   }
 
   function closeDrawer() {
@@ -400,13 +575,41 @@
     backdrop.classList.remove("open");
     panel.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    if (activeChart) {
-      activeChart.destroy();
-      activeChart = null;
+    if (activeChart) { activeChart.destroy(); activeChart = null; }
+  }
+
+  /* ---------------------- Scroll Progress & Reveal ---------------------- */
+  function setupScrollEffects() {
+    const bar = el("scroll-progress");
+    function updateBar() {
+      if (!bar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      bar.style.width = `${pct}%`;
+    }
+    window.addEventListener("scroll", updateBar, { passive: true });
+    updateBar();
+
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+      reveals.forEach((node) => obs.observe(node));
+    } else {
+      reveals.forEach((node) => node.classList.add("visible"));
     }
   }
 
-  /* ---------------------- Toast & Copiar correo ---------------------- */
   function showToast(msg) {
     const t = el("toast");
     if (!t) return;
@@ -477,6 +680,9 @@
     renderExperience();
     renderEducation();
     setupInteractions();
+    setupScrollEffects();
+    initAmbientCanvas("hero-canvas", 48);
+    initAmbientCanvas("contact-canvas", 26);
   }
 
   if (document.readyState === "loading") {
